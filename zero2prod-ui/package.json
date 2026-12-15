@@ -2,10 +2,13 @@
   "name": "example-bare",
   "type": "module",
   "jest": {
-    "preset": "solid-jest/preset/browser",
+    "testEnvironment": "jsdom",
     "setupFilesAfterEnv": [
-      "<rootDir>/node_modules/@testing-library/jest-dom"
-    ]
+      "@testing-library/jest-dom"
+    ],
+    "transform": {
+      "^.+\\.[jt]sx?$": "babel-jest"
+    }
   },
   "scripts": {
     "dev": "vinxi dev",
@@ -14,9 +17,12 @@
     "test": "jest"
   },
   "dependencies": {
-    "@solidjs/start": "^1.0.0-rc.0",
+    "@solidjs/start": "1.1.7",
     "solid-js": "^1.8.16",
-    "vinxi": "^0.3.10"
+    "vinxi": "0.5.11"
+  },
+  "overrides": {
+    "vite": "6.4.6"
   },
   "engines": {
     "node": ">=18"
@@ -36,7 +42,6 @@
     "jest-environment-jsdom": "^29.7.0",
     "jsdom": "^24.0.0",
     "postcss": "^8.4.38",
-    "solid-jest": "^0.2.0",
     "tailwindcss": "^3.4.3",
     "ts-jest": "^29.1.2"
   }
