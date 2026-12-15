@@ -1,10 +1,10 @@
 import { render } from '@solidjs/testing-library';
-import App from './app'
+import Homepage from './routes/index'
 
-describe("Test the render <App />", () => {
+describe("Homepage", () => {
     test("smoke render test", () => {
         const component = render(() => (
-            <App></App>
+            <Homepage />
         ))
 
         expect(component.getByText("Hello world!")).toBeVisible()
@@ -14,7 +14,7 @@ describe("Test the render <App />", () => {
 
     test("Counter increments when button is clicked", () => {
         const component = render(() => (
-            <App></App>
+            <Homepage />
         ))
 
         const button = component.baseElement.querySelector('button') 
